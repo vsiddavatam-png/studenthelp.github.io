@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Help .com</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9fcff 0%, #eef2f7 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* main card */
+    .main-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.15), inset 0 1px 2px rgba(255,255,255,0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ----- HEADER: bold italic red ----- */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .brand-name {
+      font-size: 4.2rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #d62828;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 12px rgba(214, 40, 40, 0.15);
+      word-break: break-word;
+    }
+
+    .brand-name i {
+      color: #d62828;
+      margin-right: 0.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .brand-name {
+        font-size: 2.8rem;
+      }
+      .main-card { padding: 1.8rem; }
+    }
+
+    /* summary / tagline */
+    .summary-box {
+      text-align: center;
+      background: rgba(214, 40, 40, 0.04);
+      border-radius: 80px;
+      padding: 1rem 1.8rem;
+      margin: 0.5rem 0 2rem 0;
+      border: 1px solid rgba(214, 40, 40, 0.10);
+    }
+
+    .summary-box p {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #1e2e4a;
+      line-height: 1.6;
+    }
+
+    .summary-box i {
+      color: #d62828;
+      margin: 0 0.2rem;
+    }
+
+    .fee-tag {
+      display: inline-block;
+      background: #1e2e4a;
+      color: white;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-top: 0.4rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .fee-tag i {
+      color: #fcd34d;
+      margin-right: 0.4rem;
+    }
+
+    /* form */
+    .task-form {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .form-grid { grid-template-columns: 1fr; gap: 1rem; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-weight: 600;
+      color: #0f1e38;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .field label i {
+      color: #d62828;
+      width: 1.2rem;
+    }
+
+    .field input, .field select, .field textarea {
+      background: white;
+      border: 1.5px solid #d8e2f2;
+      border-radius: 24px;
+      padding: 0.8rem 1.4rem;
+      font-size: 1rem;
+      transition: 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #d62828;
+      box-shadow: 0 4px 14px rgba(214, 40, 40, 0.08);
+    }
+
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .field input[type="date"] {
+      color-scheme: light;
+    }
+
+    /* payment & download section */
+    .payment-section {
+      background: #f8fafd;
+      border-radius: 30px;
+      padding: 1.6rem 2rem;
+      margin-top: 0.6rem;
+      border: 1px solid #e4ecf7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .payment-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 1.8rem;
+    }
+
+    .payment-info .phonepe-badge {
+      background: #1e2e4a;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .payment-info .phonepe-badge i {
+      color: #fcd34d;
+      margin-right: 0.4rem;
+    }
+
+    .payment-info span {
+      font-weight: 500;
+      color: #1e2e4a;
+    }
+
+    .payment-info .highlight {
+      color: #d62828;
+      font-weight: 700;
+    }
+
+    .btn-download {
+      background: #d62828;
+      border: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -8px rgba(214, 40, 40, 0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-download i {
+      font-size: 1.2rem;
+    }
+
+    .btn-download:hover {
+      background: #b91c1c;
+      transform: scale(0.97);
+      box-shadow: 0 6px 14px rgba(214, 40, 40, 0.3);
+    }
+
+    .btn-download:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #0f1e38;
+      border: 2px solid #d8e2f2;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: #eef2f7;
+      border-color: #d62828;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* task list (submissions) */
+    .task-list-section {
+      margin-top: 2.8rem;
+    }
+
+    .task-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .task-list-header h2 {
+      font-weight: 600;
+      color: #0f1e38;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .task-count {
+      background: #0f1e38;
+      color: white;
+      border-radius: 40px;
+      padding: 0.1rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .task-item {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 22px -12px rgba(0,0,0,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .task-item .student-name {
+      font-weight: 700;
+      color: #0f1e38;
+      font-size: 1.1rem;
+    }
+
+    .task-item .task-title {
+      font-weight: 600;
+      color: #d62828;
+      font-size: 1rem;
+    }
+
+    .task-item .meta {
+      font-size: 0.85rem;
+      color: #2d405e;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.8rem;
+    }
+
+    .task-item .meta i {
+      color: #d62828;
+      width: 1rem;
+    }
+
+    .task-item .deadline-badge {
+      background: #fef0f0;
+      border-radius: 40px;
+      padding: 0.15rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      align-self: flex-start;
+      color: #b91c1c;
+    }
+
+    .task-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+      border-top: 1px solid #ecf2fa;
+      padding-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: 1px solid #e0e8f3;
+      border-radius: 40px;
+      padding: 0.1rem 1rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-remove:hover {
+      background: #fef0f0;
+      border-color: #d62828;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #4b6382;
+      background: rgba(255,255,255,0.3);
+      border-radius: 60px;
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      color: #b8c9e0;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #3d5675;
+      font-size: 0.95rem;
+    }
+
+    .footer-note i {
+      color: #d62828;
+    }
+
+    /* hidden download trigger */
+    #downloadFrame {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- main card -->
+  <div class="main-card">
+    <!-- brand: bold italic red -->
+    <div class="brand-header">
+      <div class="brand-name"><i class="fas fa-graduation-cap"></i> Student Help .com</div>
+    </div>
+
+    <!-- summary -->
+    <div class="summary-box">
+      <p>
+        <i class="fas fa-hand-holding-heart"></i> Helping students from <strong>9th class to final year of Engineering & any degree</strong> in India with their academic tasks — 
+        <i class="fas fa-pencil-alt"></i> assignments, homework, projects, seminars, and more.
+      </p>
+      <div class="fee-tag">
+        <i class="fas fa-rupee-sign"></i> 10 <span style="font-weight:400; font-size:0.9rem;">nominal fee per task</span>
+      </div>
+    </div>
+
+    <!-- student + task form -->
+    <form class="task-form" id="taskForm">
+      <div class="form-grid">
+        <!-- student details -->
+        <div class="field">
+          <label for="studentName"><i class="fas fa-user"></i> Student name</label>
+          <input type="text" id="studentName" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="studentAge"><i class="fas fa-calendar-alt"></i> Age</label>
+          <input type="number" id="studentAge" placeholder="e.g. 17" min="10" max="35" required>
+        </div>
+        <div class="field">
+          <label for="schoolName"><i class="fas fa-school"></i> School / College name</label>
+          <input type="text" id="schoolName" placeholder="e.g. Delhi Public School, IIT Bombay" required>
+        </div>
+        <div class="field">
+          <label for="town"><i class="fas fa-city"></i> Town / City</label>
+          <input type="text" id="town" placeholder="e.g. Mumbai" required>
+        </div>
+        <div class="field">
+          <label for="state"><i class="fas fa-map-marker-alt"></i> State</label>
+          <input type="text" id="state" placeholder="e.g. Maharashtra" required>
+        </div>
+        <div class="field">
+          <label for="studentClass"><i class="fas fa-layer-group"></i> Class / year</label>
+          <select id="studentClass" required>
+            <option value="9th">9th</option>
+            <option value="10th">10th</option>
+            <option value="11th">11th</option>
+            <option value="12th">12th</option>
+            <option value="1st year Engg">1st year Engg</option>
+            <option value="2nd year Engg">2nd year Engg</option>
+            <option value="3rd year Engg">3rd year Engg</option>
+            <option value="4th year Engg">4th year Engg</option>
+            <option value="Final year Engg">Final year Engg</option>
+            <option value="1st year Degree">1st year Degree</option>
+            <option value="2nd year Degree">2nd year Degree</option>
+            <option value="3rd year Degree">3rd year Degree</option>
+            <option value="Final year Degree">Final year Degree</option>
+          </select>
+        </div>
+        <!-- task details -->
+        <div class="field">
+          <label for="taskType"><i class="fas fa-tasks"></i> Task type</label>
+          <select id="taskType" required>
+            <option value="Assignment">📘 Assignment</option>
+            <option value="Homework">📝 Homework</option>
+            <option value="Project">📁 Project</option>
+            <option value="Seminar">🎤 Seminar</option>
+            <option value="Lab report">🧪 Lab report</option>
+            <option value="Coding">💻 Coding</option>
+            <option value="Other">🔖 Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taskSubject"><i class="fas fa-book"></i> Subject</label>
+          <input type="text" id="taskSubject" placeholder="e.g. Mathematics, DSA, Physics" required>
+        </div>
+        <div class="field">
+          <label for="deadlineDate"><i class="fas fa-calendar-check"></i> Deadline (submit before)</label>
+          <input type="date" id="deadlineDate" required>
+        </div>
+        <div class="field">
+          <label for="taskTitle"><i class="fas fa-tag"></i> Task title (short)</label>
+          <input type="text" id="taskTitle" placeholder="e.g. Calculus integration, DBMS project" required>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="taskDesc"><i class="fas fa-pen"></i> Description / details</label>
+          <textarea id="taskDesc" placeholder="Any extra details, topics, or specific requirements..."></textarea>
+        </div>
+      </div>
+
+      <!-- action row: submit + clear -->
+      <div class="action-row">
+        <button type="submit" class="btn-outline" style="background:#0f1e38; color:white; border:none; padding:0.8rem 2.8rem; border-radius:60px; font-weight:600; font-size:1rem; display:inline-flex; align-items:center; gap:0.6rem; cursor:pointer; box-shadow:0 8px 18px -8px rgba(15,30,56,0.2);">
+          <i class="fas fa-plus-circle"></i> Add task
+        </button>
+        <button type="reset" class="btn-outline"><i class="fas fa-undo-alt"></i> Clear</button>
+      </div>
+    </form>
+
+    <!-- payment & download section -->
+    <div class="payment-section" id="paymentSection">
+      <div class="payment-info">
+        <div class="phonepe-badge"><i class="fas fa-mobile-alt"></i> PhonePe</div>
+        <span><i class="fas fa-phone"></i> <span class="highlight">9912748921</span></span>
+        <span><i class="fas fa-rupee-sign"></i> 10</span>
+        <span style="font-size:0.9rem; color:#2d405e;"><i class="fas fa-info-circle"></i> Pay ₹10 to download answer</span>
+      </div>
+      <button class="btn-download" id="downloadBtn" disabled>
+        <i class="fas fa-download"></i> Download answer
+      </button>
+    </div>
+    <p style="font-size:0.8rem; color:#5e6f89; margin-top:0.4rem; text-align:right;">
+      <i class="fas fa-lock"></i> Answer available after payment
+    </p>
+  </div>
+
+  <!-- task list (submitted tasks) -->
+  <div class="task-list-section">
+    <div class="task-list-header">
+      <h2><i class="fas fa-list-check"></i> Student submissions <span class="task-count" id="taskCounter">0</span></h2>
+      <button id="clearAllBtn" class="btn-outline" style="padding:0.3rem 1.8rem; font-size:0.85rem;"><i class="fas fa-trash-alt"></i> Clear all</button>
+    </div>
+    <div id="taskListContainer" class="task-grid">
+      <div class="empty-state" id="emptyState">
+        <i class="fas fa-inbox"></i>
+        <p style="font-weight:500;">No tasks submitted yet</p>
+        <p style="font-size:0.9rem;">Add a task above</p>
+      </div>
+    </div>
+    <div class="footer-note">
+      <i class="fas fa-info-circle"></i> Each task costs ₹10. Pay to PhonePe <strong>9912748921</strong> to download the answer.
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---- state ----
+    let tasks = [];
+
+    // DOM refs
+    const form = document.getElementById('taskForm');
+    const studentName = document.getElementById('studentName');
+    const studentAge = document.getElementById('studentAge');
+    const schoolName = document.getElementById('schoolName');
+    const town = document.getElementById('town');
+    const state = document.getElementById('state');
+    const studentClass = document.getElementById('studentClass');
+    const taskType = document.getElementById('taskType');
+    const taskSubject = document.getElementById('taskSubject');
+    const deadlineDate = document.getElementById('deadlineDate');
+    const taskTitle = document.getElementById('taskTitle');
+    const taskDesc = document.getElementById('taskDesc');
+
+    const taskContainer = document.getElementById('taskListContainer');
+    const emptyState = document.getElementById('emptyState');
+    const taskCounter = document.getElementById('taskCounter');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    // set default date to tomorrow
+    (function setDefaultDate() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const year = tomorrow.getFullYear();
+      const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const day = String(tomorrow.getDate()).padStart(2, '0');
+      deadlineDate.value = `${year}-${month}-${day}`;
+    })();
+
+    // ---- render ----
+    function renderTasks() {
+      const items = taskContainer.querySelectorAll('.task-item:not(.empty-state)');
+      items.forEach(el => el.remove());
+
+      if (tasks.length === 0) {
+        emptyState.style.display = 'block';
+        taskCounter.textContent = '0';
+        downloadBtn.disabled = true;
+        return;
+      } else {
+        emptyState.style.display = 'none';
+        taskCounter.textContent = tasks.length;
+        downloadBtn.disabled = false;
+      }
+
+      // sort by deadline
+      const sorted = [...tasks].sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+      sorted.forEach((task, index) => {
+        const card = document.createElement('div');
+        card.className = 'task-item';
+
+        const dateObj = new Date(task.deadline);
+        const dateStr = dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        card.innerHTML = `
+          <div class="student-name"><i class="fas fa-user-graduate"></i> ${task.studentName}</div>
+          <div class="task-title"><i class="fas fa-tag"></i> ${task.title}</div>
+          <div class="meta"><i class="fas fa-book"></i> ${task.subject} · ${task.type}</div>
+          <div class="meta"><i class="fas fa-school"></i> ${task.school}, ${task.town}, ${task.state}</div>
+          <div class="meta"><i class="fas fa-layer-group"></i> ${task.classYear} · ${task.age} yrs</div>
+          <div class="deadline-badge"><i class="far fa-calendar-alt"></i> ${dateStr}</div>
+          <div style="font-size:0.9rem; color:#2d405e; margin-top:0.1rem;">${task.description ? task.description : '—'}</div>
+          <div class="task-footer">
+            <span><i class="fas fa-rupee-sign"></i> 10</span>
+            <button class="btn-remove" data-index="${index}"><i class="fas fa-check-circle"></i> done</button>
+          </div>
+        `;
+
+        const removeBtn = card.querySelector('.btn-remove');
+        removeBtn.addEventListener('click', function() {
+          const idx = parseInt(this.getAttribute('data-index'), 10);
+          const realTask = sorted[idx];
+          const realIndex = tasks.findIndex(t => t.id === realTask.id);
+          if (realIndex !== -1) {
+            tasks.splice(realIndex, 1);
+            renderTasks();
+          }
+        });
+
+        taskContainer.appendChild(card);
+      });
+    }
+
+    // ---- add task ----
+    function addTask(event) {
+      event.preventDefault();
+
+      const name = studentName.value.trim();
+      const age = studentAge.value.trim();
+      const school = schoolName.value.trim();
+      const townVal = town.value.trim();
+      const stateVal = state.value.trim();
+      const classYear = studentClass.value;
+      const type = taskType.value;
+      const subject = taskSubject.value.trim();
+      const deadline = deadlineDate.value;
+      const title = taskTitle.value.trim();
+      const description = taskDesc.value.trim();
+
+      if (!name) { alert('Please enter student name.'); studentName.focus(); return; }
+      if (!age || isNaN(age) || parseInt(age) < 10 || parseInt(age) > 35) { alert('Enter valid age (10-35).'); studentAge.focus(); return; }
+      if (!school) { alert('Enter school / college name.'); schoolName.focus(); return; }
+      if (!townVal) { alert('Enter town / city.'); town.focus(); return; }
+      if (!stateVal) { alert('Enter state.'); state.focus(); return; }
+      if (!subject) { alert('Enter subject.'); taskSubject.focus(); return; }
+      if (!title) { alert('Enter task title.'); taskTitle.focus(); return; }
+      if (!deadline) { alert('Select deadline.'); deadlineDate.focus(); return; }
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const selected = new Date(deadline);
+      selected.setHours(0,0,0,0);
+      if (selected < today) {
+        alert('Deadline cannot be in the past.');
+        deadlineDate.focus();
+        return;
+      }
+
+      const newTask = {
+        id: Date.now() + Math.random() * 10000,
+        studentName: name,
+        age: parseInt(age, 10),
+        school: school,
+        town: townVal,
+        state: stateVal,
+        classYear: classYear,
+        type: type,
+        subject: subject,
+        deadline: deadline,
+        title: title,
+        description: description || 'No description'
+      };
+
+      tasks.push(newTask);
+      renderTasks();
+
+      // reset form (keep class, type)
+      studentName.value = '';
+      studentAge.value = '';
+      schoolName.value = '';
+      town.value = '';
+      state.value = '';
+      taskSubject.value = '';
+      taskTitle.value = '';
+      taskDesc.value = '';
+      // reset date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const year = tomorrow.getFullYear();
+      const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const day = String(tomorrow.getDate()).padStart(2, '0');
+      deadlineDate.value = `${year}-${month}-${day}`;
+      studentName.focus();
+    }
+
+    // clear all
+    function clearAllTasks() {
+      if (tasks.length === 0) return;
+      if (confirm('Delete all submissions?')) {
+        tasks = [];
+        renderTasks();
+      }
+    }
+
+    // ---- download (simulate after payment) ----
+    downloadBtn.addEventListener('click', function() {
+      if (tasks.length === 0) {
+        alert('No tasks to download. Please add a task first.');
+        return;
+      }
+      // In a real scenario, you'd verify payment here.
+      // For demo, we show a confirmation and trigger download.
+      const confirmPay = confirm(`Pay ₹10 to PhonePe 9912748921 ?\n(Click OK to simulate payment and download answer.)`);
+      if (confirmPay) {
+        // Generate a simple text file as "answer" (demo)
+        const latestTask = tasks[tasks.length - 1];
+        const content = `Student Help .com\nAnswer for task: ${latestTask.title}\nStudent: ${latestTask.studentName}\nSubject: ${latestTask.subject}\n\n[This is a simulated answer file. Payment of ₹10 to PhonePe 9912748921 is confirmed.]`;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `answer_${latestTask.title.replace(/\s+/g, '_')}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    });
+
+    // events
+    form.addEventListener('submit', addTask);
+    clearAllBtn.addEventListener('click', clearAllTasks);
+
+    // initial render with sample data
+    renderTasks();
+
+    // ---- sample tasks (demo) ----
+    if (tasks.length === 0) {
+      const today = new Date();
+      const addDays = (d) => {
+        const dt = new Date(today);
+        dt.setDate(dt.getDate() + d);
+        return dt.toISOString().split('T')[0];
+      };
+      tasks = [
+        {
+          id: 1,
+          studentName: 'Ananya Sharma',
+          age: 17,
+          school: 'Delhi Public School',
+          town: 'New Delhi',
+          state: 'Delhi',
+          classYear: '12th',
+          type: 'Assignment',
+          subject: 'Physics',
+          deadline: addDays(3),
+          title: 'Optics numericals',
+          description: 'Lens formula and ray diagrams'
+        },
+        {
+          id: 2,
+          studentName: 'Rohit Verma',
+          age: 20,
+          school: 'IIT Bombay',
+          town: 'Mumbai',
+          state: 'Maharashtra',
+          classYear: '2nd year Engg',
+          type: 'Seminar',
+          subject: 'Data Science',
+          deadline: addDays(5),
+          title: 'AI in healthcare',
+          description: '15 min presentation with case studies'
+        }
+      ];
+      renderTasks();
+    }
+  })();
+</script>
+</body>
+</html>
